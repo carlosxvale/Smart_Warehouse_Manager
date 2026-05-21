@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Warehouse Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="loader" class="loader-shell">
+      <div class="loader-card">
+        <div class="loader-logo">SWM</div>
+        <div class="loader-text">Inicializando gestor inteligente...</div>
+        <div class="loader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <main id="loginScreen" class="screen screen--active">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="hero-badge">Smart Warehouse Manager</span>
+          <h1>Accede a tu plataforma logística premium</h1>
+          <p>Controla inventarios, rutas y ocupación de almacenes con inteligencia en tiempo real.</p>
+          <div class="login-stats">
+            <div><strong>98%</strong><span>uptime operativo</span></div>
+            <div><strong>320+</strong><span>zonas monitorizadas</span></div>
+          </div>
+        </div>
+        <div class="login-card glass-card">
+          <div class="brand-header">
+            <div class="brand-icon">SWM</div>
+            <div>
+              <h2>Bienvenido</h2>
+              <p>Ingresa con tus credenciales corporativas.</p>
+            </div>
+          </div>
+          <form id="loginForm" class="login-form" autocomplete="off">
+            <label>
+              <span>Usuario</span>
+              <input type="text" id="loginUser" placeholder="usuario@empresa.com" required />
+            </label>
+            <label>
+              <span>Contraseña</span>
+              <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6" />
+            </label>
+            <button type="submit" class="btn-primary">Iniciar sesión</button>
+            <p class="login-note">Prueba con <strong>admin@swm.com</strong> / <strong>Warehouse123</strong></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="dashboardScreen" class="dashboard-screen screen">
+      <aside class="sidebar glass-card" id="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-block">
+            <div class="brand-icon">SWM</div>
+            <div>
+              <h3>Smart Warehouse</h3>
+              <span>Admin logistic</span>
+            </div>
+          </div>
+          <button id="sidebarToggle" class="icon-btn" aria-label="Ocultar menú">☰</button>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-section="overview">Dashboard</button>
+          <button class="nav-item" data-section="inventory">Inventario</button>
+          <button class="nav-item" data-section="warehouse">Almacén</button>
+          <button class="nav-item" data-section="routes">Rutas</button>
+          <button class="nav-item" data-section="settings">Ajustes</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="darkModeToggle" class="toggle-control">Dark Mode</button>
+          <button id="logoutBtn" class="btn-secondary">Cerrar sesión</button>
+        </div>
+      </aside>
+
+      <div class="dashboard-content">
+        <header class="topbar glass-card">
+          <div>
+            <h1 id="currentSectionTitle">Dashboard</h1>
+            <p>Visión general de operaciones y estado del almacén.</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="chip">Usuario: <span id="userBadge">admin@swm.com</span></div>
+            <div class="chip chip--accent">Activo</div>
+          </div>
+        </header>
+
+        <section class="section overview-section active" id="section-overview">
+          <div class="stats-grid">
+            <article class="stat-card glass-card">
+              <p>Inventario total</p>
+              <h2 id="statProducts">0</h2>
+              <span>Productos registrados</span>
+            </article>
+            <article class="stat-card glass-card">
+              <p>Espacio ocupado</p>
+              <h2 id="statOccupancy">0%</h2>
+              <span>Capacidad del almacén</span>
+            </article>
+            <article class="stat-card glass-card">
+              <p>Entregas activas</p>
+              <h2 id="statDeliveries">0</h2>
+              <span>Rutas en ejecución</span>
+            </article>
+            <article class="stat-card glass-card">
+              <p>Eventos recientes</p>
+              <h2 id="statAlerts">0</h2>
+              <span>Alertas logísticas</span>
+            </article>
+          </div>
+
+          <div class="panel-grid">
+            <article class="panel-card glass-card">
+              <div class="panel-header">
+                <h3>Resumen de rendimiento</h3>
+                <span>Últimas 24h</span>
+              </div>
+              <div class="mini-graph" id="performanceGraph"></div>
+            </article>
+            <article class="panel-card glass-card">
+              <div class="panel-header">
+                <h3>Inventario en tiempo real</h3>
+                <span>Actualización cada 5s</span>
+              </div>
+              <ul class="inventory-summary" id="orderSummary"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="section-inventory">
+          <div class="section-header">
+            <div>
+              <h2>Gestión de inventario</h2>
+              <p>CRUD completo de productos, filtros y búsquedas inteligentes.</p>
+            </div>
+            <button id="addProductBtn" class="btn-primary">Agregar producto</button>
+          </div>
+
+          <div class="control-row">
+            <div class="control-item">
+              <label>Buscar</label>
+              <input id="searchInput" type="search" placeholder="Nombre, categoría o ubicación" />
+            </div>
+            <div class="control-item">
+              <label>Filtrar estado</label>
+              <select id="statusFilter">
+                <option value="all">Todos</option>
+                <option value="In Stock">En stock</option>
+                <option value="Low Stock">Stock bajo</option>
+                <option value="Out of Stock">Agotado</option>
+              </select>
+            </div>
+            <div class="control-item">
+              <label>Ordenar por</label>
+              <select id="sortSelect">
+                <option value="id">ID</option>
+                <option value="stock">Stock</option>
+                <option value="price">Precio</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-shell glass-card">
+            <table id="inventoryTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Stock</th>
+                  <th>Precio</th>
+                  <th>Ubicación</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="section-warehouse">
+          <div class="section-header">
+            <div>
+              <h2>Mapa del almacén</h2>
+              <p>Representación visual de la matriz de espacios.</p>
+            </div>
+          </div>
+          <div class="warehouse-grid-shell">
+            <div class="warehouse-metrics glass-card">
+              <h3>Ocupación actual</h3>
+              <div class="warehouse-stats" id="warehouseStats"></div>
+              <div class="legend">
+                <span><strong class="cell occupied"></strong> Ocupado</span>
+                <span><strong class="cell empty"></strong> Libre</span>
+                <span><strong class="cell reserved"></strong> Reserva</span>
+              </div>
+            </div>
+            <div class="warehouse-map glass-card" id="warehouseGrid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="section-routes">
+          <div class="section-header">
+            <div>
+              <h2>Ruta inteligente</h2>
+              <p>Selecciona inicio y destino para calcular la ruta más corta usando algoritmo de Dijkstra.</p>
+            </div>
+          </div>
+          <div class="route-controls glass-card">
+            <div class="control-item">
+              <label>Nodo de inicio</label>
+              <select id="routeStart">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="G">G</option>
+              </select>
+            </div>
+            <div class="control-item">
+              <label>Nodo destino</label>
+              <select id="routeEnd">
+                <option value="G">G</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+              </select>
+            </div>
+            <button id="findRouteBtn" class="btn-primary">Calcular ruta</button>
+          </div>
+          <div class="route-grid">
+            <div class="route-shell glass-card">
+              <div class="route-map" id="routeCanvas"></div>
+              <div class="route-details">
+                <h3>Detalles de ruta</h3>
+                <ul id="routeLog"></ul>
+              </div>
+            </div>
+            <div class="adjacency-panel glass-card">
+              <h3>Matriz de adyacencia</h3>
+              <div class="matrix-container" id="adjacencyMatrix"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="section-settings">
+          <div class="section-header">
+            <div>
+              <h2>Categorías de inventario</h2>
+              <p>Explora la estructura jerárquica del almacén.</p>
+            </div>
+          </div>
+          <div class="tree-panel glass-card">
+            <h3>Árbol de categorías</h3>
+            <ul id="categoryTree" class="category-tree"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="productModal" class="modal-overlay">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Agregar producto</h3>
+        <button id="closeModal" class="icon-btn">✕</button>
+      </div>
+      <form id="productForm" class="modal-form">
+        <div class="field-grid">
+          <label><span>Nombre</span><input id="productName" required /></label>
+          <label><span>Categoría</span><input id="productCategory" required placeholder="Laptops / Smartphones" /></label>
+          <label><span>Stock</span><input id="productStock" type="number" min="0" required /></label>
+          <label><span>Precio</span><input id="productPrice" type="number" step="0.01" min="0" required /></label>
+          <label><span>Ubicación</span><input id="productLocation" required placeholder="A1-03" /></label>
+          <label><span>Estado</span><select id="productStatus">
+              <option value="In Stock">En stock</option>
+              <option value="Low Stock">Stock bajo</option>
+              <option value="Out of Stock">Agotado</option>
+            </select></label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Guardar producto</button>
+          <button type="button" id="cancelModal" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
